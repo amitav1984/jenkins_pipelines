@@ -53,6 +53,10 @@ pipeline{
 						if (params.BOOLEAN_PARAM_NAME) {
 							env.EFFECTIVE_ENV = 'prod'
 						}
+						else
+						{
+							env.EFFECTIVE_ENV = 'test'
+						}
 				}
 			}
 		}

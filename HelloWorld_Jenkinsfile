@@ -27,10 +27,10 @@ pipeline{
 
 					script {
 						if(params.BOOLEAN_PARAM_NAME) {
-							echo "BOOLEAN_PARAM_NAME is false"
+							echo "BOOLEAN_PARAM_NAME is true"
 						}
 						else {
-							echo "BOOLEAN_PARAM_NAME is true"
+							echo "BOOLEAN_PARAM_NAME is false"
 						}
 					}
 
@@ -44,5 +44,23 @@ pipeline{
 					echo "Environment: ${params.ENVIRONMENT}"
 				}
 			}
+
+			stage('Set Value') {
+				steps {
+					script {
+						// Initialize from params, then override dynamically
+						env.EFFECTIVE_ENV = params.ENVIRONMENT ?: 'dev'
+							if (params.BOOLEAN_PARAM_NAME) {
+								env.EFFECTIVE_ENV = 'prod'
+							}
+					}
+				}
+			}
+
+			stage('Use Value') {
+				steps {
+					echo "Effective env: ${env.EFFECTIVE_ENV}"
+						sh 'echo "In shell: $EFFECTIVE_ENV"'
+				}
 		}
 }

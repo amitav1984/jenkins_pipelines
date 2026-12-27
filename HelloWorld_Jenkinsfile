@@ -1,0 +1,9 @@
+pipeline{
+	stages{
+		stage('Hello') {
+				// One or more stages need to be included within the parallel block.
+				echo "Hello World"
+				echo "Job '${JOB_NAME}' (${BUILD_NUMBER}) running"
+			}
+		}
+	}

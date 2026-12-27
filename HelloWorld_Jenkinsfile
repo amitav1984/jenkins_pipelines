@@ -1,11 +1,11 @@
 pipeline{
 	stages{
 		stage('Hello') {
-
+			steps{
 				step {
-				// One or more stages need to be included within the parallel block.
-				echo "Hello World"
-				echo "Job '${JOB_NAME}' (${BUILD_NUMBER}) running"
+					// One or more stages need to be included within the parallel block.
+					echo "Hello World"
+						echo "Job '${JOB_NAME}' (${BUILD_NUMBER}) running"
 				}
 
 				step {
@@ -15,3 +15,4 @@ pipeline{
 			}
 		}
 	}
+}

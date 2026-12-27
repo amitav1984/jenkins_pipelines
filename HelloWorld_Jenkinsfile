@@ -34,8 +34,10 @@ pipeline{
 						}
 					}
 
-					def withDefault = params.getOrDefault('BOOLEAN_PARAM_NAME', true)
-					echo "Value with getOrDefault for BOOLEAN_PARAM_NAME is ${withDefault}"
+					script {
+						def withDefault = params.getOrDefault('BOOLEAN_PARAM_NAME', true)
+							echo "Value with getOrDefault for BOOLEAN_PARAM_NAME is ${withDefault}"
+					}
 
 					// Inspect the full read-only params map
 					echo "All params: ${params}"

@@ -89,7 +89,9 @@ pipeline{
 			post{
 				always{
 					script{
-						currentBuild.result = 'FAILURE'
+						// Not doing this
+						//currentBuild.result = 'FAILURE'
+						//echo "Post stagre Print currentBuild"
 					}
 				}
 			}

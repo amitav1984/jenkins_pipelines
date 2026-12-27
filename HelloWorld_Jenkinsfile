@@ -91,7 +91,7 @@ pipeline{
 					script{
 						// Not doing this
 						//currentBuild.result = 'FAILURE'
-						//echo "Post stagre Print currentBuild"
+						echo "Post stagre Print currentBuild"
 					}
 				}
 			}

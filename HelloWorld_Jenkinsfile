@@ -1,19 +1,19 @@
 pipeline{
 	agent any
-	stages{
-		stage('Hello') {
-			steps{
-				step {
+		stages{
+			stage('Hello World') {
+				steps{
 					// One or more stages need to be included within the parallel block.
 					echo "Hello World"
 						echo "Job '${JOB_NAME}' (${BUILD_NUMBER}) running"
 				}
-
-				step {
+			}
+			stage('Printing More Details')
+			{
+				steps {
 					// Printing some more envs
 					echo "Display URL ${JOB_DISPLAY_URL} Build Number ${BUILD_NUMBER} Build Id ${BUILD_ID}"
 				}
 			}
 		}
-	}
 }

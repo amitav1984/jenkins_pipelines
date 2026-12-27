@@ -72,7 +72,7 @@ pipeline{
 			steps{
 				echo "Build causes: ${currentBuild.buildCauses}"
 
-				echo "Build number: ${currentBuild.number} result: ${currentBuild.result}"
+				echo "Build number: ${currentBuild.number} Current Result: ${currentBuild.currentResult}"
 
 				echo "Full currentBuild: ${currentBuild}"
 
@@ -85,7 +85,20 @@ pipeline{
 				echo "All Build variables: ${currentBuild.buildVariables}"
 				echo "Build changesets: ${currentBuild.changeSets}"
 			}
+
+			post{
+				always{
+					script{
+						currentBuild.result = 'FAILURE'
+					}
+				}
+			}
 		}
 
+	}
+	post{
+		always{
+			echo currentBuild.result;
+		}
 	}
 }

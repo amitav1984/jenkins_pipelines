@@ -4,63 +4,64 @@ pipeline{
 			booleanParam(name: 'BOOLEAN_PARAM_NAME', defaultValue: false, description: 'Toggle feature on/off')
 				string(name: 'ENVIRONMENT', defaultValue: 'dev', description: 'Target environment')
 		}
-		stages{
-			stage('Hello World') {
-				steps{
-					// One or more stages need to be included within the parallel block.
-					echo "Hello World"
-						echo "Job '${JOB_NAME}' (${BUILD_NUMBER}) running"
-				}
+	stages{
+		stage('Hello World') {
+			steps{
+				// One or more stages need to be included within the parallel block.
+				echo "Hello World"
+					echo "Job '${JOB_NAME}' (${BUILD_NUMBER}) running"
 			}
-			stage('Printing More Details')
-			{
-				steps {
-					// Printing some more envs
-					echo "Display URL ${JOB_DISPLAY_URL} Build Number ${BUILD_NUMBER} Build Id ${BUILD_ID}"
-					// Printing param details
-				}
-			}
-
-			stage('Test params')
-			{
-				steps{
-
-					script {
-						if(params.BOOLEAN_PARAM_NAME) {
-							echo "BOOLEAN_PARAM_NAME is true"
-						}
-						else {
-							echo "BOOLEAN_PARAM_NAME is false"
-						}
-					}
-
-					script {
-						def withDefault = params.getOrDefault('BOOLEAN_PARAM_NAME', true)
-							echo "Value with getOrDefault for BOOLEAN_PARAM_NAME is ${withDefault}"
-					}
-
-					// Inspect the full read-only params map
-					echo "All params: ${params}"
-					echo "Environment: ${params.ENVIRONMENT}"
-				}
-			}
-
-			stage('Set Value') {
-				steps {
-					script {
-						// Initialize from params, then override dynamically
-						env.EFFECTIVE_ENV = params.ENVIRONMENT ?: 'dev'
-							if (params.BOOLEAN_PARAM_NAME) {
-								env.EFFECTIVE_ENV = 'prod'
-							}
-					}
-				}
-			}
-
-			stage('Use Value') {
-				steps {
-					echo "Effective env: ${env.EFFECTIVE_ENV}"
-						sh 'echo "In shell: $EFFECTIVE_ENV"'
-				}
 		}
+		stage('Printing More Details')
+		{
+			steps {
+				// Printing some more envs
+				echo "Display URL ${JOB_DISPLAY_URL} Build Number ${BUILD_NUMBER} Build Id ${BUILD_ID}"
+					// Printing param details
+			}
+		}
+
+		stage('Test params')
+		{
+			steps{
+
+				script {
+					if(params.BOOLEAN_PARAM_NAME) {
+						echo "BOOLEAN_PARAM_NAME is true"
+					}
+					else {
+						echo "BOOLEAN_PARAM_NAME is false"
+					}
+				}
+
+				script {
+					def withDefault = params.getOrDefault('BOOLEAN_PARAM_NAME', true)
+						echo "Value with getOrDefault for BOOLEAN_PARAM_NAME is ${withDefault}"
+				}
+
+				// Inspect the full read-only params map
+				echo "All params: ${params}"
+					echo "Environment: ${params.ENVIRONMENT}"
+			}
+		}
+
+		stage('Set Value') {
+			steps {
+				script {
+					// Initialize from params, then override dynamically
+					env.EFFECTIVE_ENV = params.ENVIRONMENT ?: 'dev'
+						if (params.BOOLEAN_PARAM_NAME) {
+							env.EFFECTIVE_ENV = 'prod'
+						}
+				}
+			}
+		}
+
+		stage('Use Value') {
+			steps {
+				echo "Effective env: ${env.EFFECTIVE_ENV}"
+					sh 'echo "In shell: $EFFECTIVE_ENV"'
+			}
+		}
+	}
 }

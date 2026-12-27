@@ -75,6 +75,15 @@ pipeline{
 				echo "Build number: ${currentBuild.number} result: ${currentBuild.result}"
 
 				echo "Full currentBuild: ${currentBuild}"
+
+				echo "Previous Built Build: ${currentBuild.previousBuiltBuild}"
+				echo "Previous Failed Build: ${currentBuild.previousFailedBuild}"
+				echo "Previous Not Failed Build: ${currentBuild.previousNotFailedBuild}"
+				echo "Previous Completed Build: ${currentBuild.previousCompletedBuild}"
+				echo "Previous Successful Build: ${currentBuild.previousSuccessfulBuild}"
+				echo "Build URL: ${currentBuild.absoluteUrl}"
+				echo "All Build variables: ${currentBuild.buildVariables}"
+				echo "Build changesets: ${currentBuild.changeSets}"
 			}
 		}
 

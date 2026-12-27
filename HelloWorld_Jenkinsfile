@@ -67,5 +67,16 @@ pipeline{
 					sh 'echo "In shell: $EFFECTIVE_ENV"'
 			}
 		}
+
+		stage('Print currentBuild'){
+			steps{
+				echo "Build causes: ${currentBuild.buildCauses}"
+
+				echo "Build number: ${currentBuild.number} result: ${currentBuild.result}"
+
+				echo "Full currentBuild: ${currentBuild}"
+			}
+		}
+
 	}
 }

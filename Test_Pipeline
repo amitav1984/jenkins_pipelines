@@ -1,0 +1,18 @@
+pipeline{
+	agent any
+
+		stages{
+
+			stage('Test'){
+
+				steps{
+					/* make check returns non-zero on test failures,
+					 * using 'true' to allow the pipeline to continue nonetheless
+					 */
+					sh 'echo "Running Test in $(hostname)"'
+					sh 'make check || true'
+					junit '**/target/*.xml'
+			       }
+			}
+	       }
+}

@@ -4,19 +4,19 @@ pipeline{
 	stages{
 		stage('Build'){
 				steps{
-					echo "Building in $env.HOSTNAME"
+					echo "Building in $env.NODE_NAME"
 				}
 		}
 
 		stage('Test'){
 				steps{
-					echo "Testing in $env.HOSTNAME"
+					echo "Testing in $env.NODE_NAME"
 				}
 		}
 
 		stage('Deploy'){
 				steps{
-					echo "Deploying in $env.HOSTNAME"
+					echo "Deploying in $env.NODE_NAME"
 				}
 
 		}

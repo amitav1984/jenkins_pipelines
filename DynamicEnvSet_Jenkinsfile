@@ -20,7 +20,7 @@ pipeline{
 				DEBUG_FLAGS = '-g'
 			}
 			steps{
-				sh 'echo "Running stage Example in $(hostname)"
+				sh 'echo "Running stage Example in $(hostname)"'
 				sh 'printenv'
 			}
 		}

@@ -19,6 +19,18 @@ pipeline{
 			}
 		}
 
+		stage('Example 2')
+		{
+			environment{
+				DEBUG_FLAGS = '-g'
+				CC = 'xlC'
+			}
+			steps{
+				sh 'echo "Running Example stage in $(hostname)"'
+				sh 'printenv'
+				sh 'touch test1.txt'
+			}
+		}
 	}
 
 }

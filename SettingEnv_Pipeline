@@ -3,7 +3,7 @@ pipeline{
 
 	environment{
 		CC ='clang'
-		ORACLE_HOME = /opt/oracle/ora26ai/home
+		ORACLE_HOME = '/opt/oracle/ora26ai/home'
 	}
 
 	stages{

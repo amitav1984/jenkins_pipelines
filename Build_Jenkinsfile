@@ -1,0 +1,15 @@
+pipeline{
+	agent any
+
+	stages{
+		stage('Build'){
+				steps{
+					sh 'echo "Running Build in $(hostname)"'
+					sh 'make'
+					archiveArtifacts artifacts: '**/target/*.jar', fingerprint: true
+
+			}
+		}
+
+	}
+}

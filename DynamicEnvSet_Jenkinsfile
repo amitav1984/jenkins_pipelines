@@ -6,7 +6,7 @@ pipeline{
 		CC = """${sh(
 			returnStdout: true,
 			script: 'echo "clang"'
-			)}"""
+			).trim()}"""
 		// Using returnStatus
 		EXIT_STATUS = """${sh(
 				returnStatus: true,

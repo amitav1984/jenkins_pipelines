@@ -1,0 +1,24 @@
+pipeline{
+	agent any
+
+	environment{
+		CC ='clang'
+		ORACLE_HOME = /opt/oracle/ora26ai/home
+	}
+
+	stages{
+		stage('Example')
+		{
+			environment{
+				DEBUG_FLAGS = '-g'
+			}
+			steps{
+				sh 'echo "Running Example stage in $(hostname)"'
+				sh 'printenv'
+				sh 'touch test1.txt'
+			}
+		}
+
+	}
+
+}
